@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Token Radar | Pre-Token Valuation</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div id="app" class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <h1>TOKEN RADAR</h1>
+      </div>
+      <div class="top-meta">
+        <span id="meta-snapshot" class="pill mono"></span>
+        <nav class="tabs" aria-label="Dashboard views">
+          <button class="tab active" data-tab="board" type="button">Radar Board</button>
+          <button class="tab" data-tab="early" type="button">Below TVL Floor</button>
+          <button class="tab" data-tab="proof" type="button">Model &amp; Data</button>
+        </nav>
+      </div>
+    </header>
+
+    <section id="kpi-strip" class="kpi-grid"></section>
+
+    <section id="view-board" class="workspace">
+      <div class="panel table-panel">
+        <div class="toolbar">
+          <div class="tool-group">
+            <label for="f-tier">Tier</label>
+            <select id="f-tier">
+              <option value="all">All ranked</option>
+              <option value="watchlist">Watchlist</option>
+              <option value="sub_floor">Below TVL floor</option>
+            </select>
+            <label for="f-cat">Category</label>
+            <select id="f-cat"><option value="all">All categories</option></select>
+            <label for="f-sort">Sort</label>
+            <select id="f-sort">
+              <option value="rank">Implied cap</option>
+              <option value="ev">Score-weighted cap</option>
+              <option value="hr">Net $/hr</option>
+              <option value="prob">Token score</option>
+              <option value="mult">Implied cap / TVL</option>
+            </select>
+          </div>
+          <div class="tool-group">
+            <div class="ticket-switch" role="group" aria-label="Farm Ticket">
+              <span class="lbl">Ticket</span>
+              <button class="tkt" data-cap="1000" type="button">$1k</button>
+              <button class="tkt active" data-cap="10000" type="button">$10k</button>
+              <button class="tkt" data-cap="50000" type="button">$50k</button>
+            </div>
+            <input id="f-search" type="search" placeholder="Search protocols" aria-label="Search protocols">
+          </div>
+        </div>
+        <p id="board-count" class="result-count" role="status"></p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Ranked protocols">
+          <table class="radar-tbl">
+            <thead>
+              <tr>
+                <th class="num">#</th>
+                <th>Protocol</th>
+                <th>Cat / Chain</th>
+                <th class="num">TVL / 7d change</th>
+                <th class="num" title="Snapshot token presence classifier score">Token score</th>
+                <th class="num">Implied cap</th>
+                <th class="num">Scenario $/h</th>
+              </tr>
+            </thead>
+            <tbody id="radar-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside id="inspector" class="panel inspector-panel"></aside>
+    </section>
+
+    <section id="view-proof" class="proof-layout hidden"></section>
+  </div>
+  <script src="../data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
